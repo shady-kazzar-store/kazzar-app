@@ -50,7 +50,7 @@
       <h2 class="text-xl font-extrabold text-gold-400 mb-1">دخول لوحة التحكم</h2>
       <p class="text-xs text-slate-400 mb-5">Shady Kazzar Admin — أدخل الرقم السري للمتابعة</p>
 
-      <form id="adminPinForm" class="space-y-3">
+      <form id="adminPinForm" class="space-y-3" onsubmit="event.preventDefault(); verifyAdminPin();">
         <input
           id="adminPinInput"
           type="password"
@@ -58,11 +58,11 @@
           autocomplete="current-password"
           placeholder="أدخل الرقم السري"
           class="w-full bg-obsidian-800 text-white text-center tracking-widest text-base rounded-xl px-4 py-3 border border-gold-500/30 focus:outline-none focus:border-gold-400"
-          required
         />
         <p id="adminPinError" class="hidden text-xs text-red-400 font-bold">الرقم السري غير صحيح</p>
         <button
-          type="submit"
+          type="button"
+          onclick="verifyAdminPin()"
           class="w-full bg-gradient-to-l from-gold-300 via-gold-400 to-gold-600 text-obsidian-950 font-extrabold py-3 rounded-xl hover:brightness-110 transition"
         >
           فتح اللوحة
@@ -150,13 +150,19 @@
         }
       } catch (e) {}
 
-      const saved = localStorage.getItem("kazzar_admin_products");
-      products = saved ? JSON.parse(saved) : DEFAULT_PRODUCTS;
+      try {
+        const saved = localStorage.getItem("kazzar_admin_products");
+        products = saved ? JSON.parse(saved) : DEFAULT_PRODUCTS;
+      } catch (e) {
+        products = DEFAULT_PRODUCTS;
+      }
       render();
     }
 
     function saveLocal() {
-      localStorage.setItem("kazzar_admin_products", JSON.stringify(products));
+      try {
+        localStorage.setItem("kazzar_admin_products", JSON.stringify(products));
+      } catch (e) {}
     }
 
     function updateField(id, field, value) {
@@ -173,3 +179,173 @@
 
     function addProduct() {
       const nextId = products.length ? Math.max(...products.map(p => Number(p.id) || 0)) + 1 : 1;
+      products.unshift({
+        id: nextId,
+        title: "منتج / عرض جديد",
+        description: "",
+        category: CATEGORIES[0],
+        price: 0,
+        badge: "جديد",
+        image: "",
+        icon: "fa-shirt",
+        gradient: "from-obsidian-900 to-neutral-800",
+        options: ["S", "M", "L", "XL"],
+        colors: ["أسود", "كحلي"]
+      });
+      saveLocal();
+      render();
+    }
+
+    function deleteProduct(id) {
+      if (!confirm("متأكد إنك عايز تحذف المنتج ده؟")) return;
+      products = products.filter(p => p.id !== id);
+      saveLocal();
+      render();
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "products.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById("importFile").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            products = parsed;
+            saveLocal();
+            render();
+          } else {
+            alert("الملف غير صالح.");
+          }
+        } catch {
+          alert("تعذر قراءة ملف JSON.");
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    });
+
+    function render() {
+      const q = (document.getElementById("searchBox").value || "").trim().toLowerCase();
+      const filtered = products.filter(p =>
+        !q ||
+        (p.title || "").toLowerCase().includes(q) ||
+        (p.category || "").toLowerCase().includes(q) ||
+        (p.description || "").toLowerCase().includes(q)
+      );
+
+      document.getElementById("countBadge").textContent = `${filtered.length} منتج / عرض`;
+      const list = document.getElementById("list");
+      list.innerHTML = filtered.map(p => `
+        <div class="bg-obsidian-900 border border-gold-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex items-start justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-16 h-16 rounded-xl bg-obsidian-800 border border-white/10 overflow-hidden shrink-0 flex items-center justify-center">
+                ${p.image
+                  ? `<img src="${p.image}" alt="" class="w-full h-full object-cover" onerror="this.style.display='none'">`
+                  : `<span class="text-[10px] text-slate-400 text-center px-1">بدون صورة</span>`}
+              </div>
+              <div>
+                <span class="text-[11px] text-gold-400 font-bold">#${p.id}</span>
+                <p class="text-xs text-slate-400">${p.category || ""}</p>
+              </div>
+            </div>
+            <button onclick="deleteProduct(${p.id})" class="text-xs bg-red-900/40 hover:bg-red-800/60 text-red-200 border border-red-500/30 px-3 py-1.5 rounded-lg">حذف</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+            <div class="sm:col-span-2">
+              <label class="block text-slate-400 mb-1">اسم المنتج / العرض</label>
+              <input value="${(p.title || "").replace(/"/g, """)}" oninput="updateField(${p.id}, 'title', this.value)" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white" />
+            </div>
+
+            <div class="sm:col-span-2">
+              <label class="block text-slate-400 mb-1">الوصف</label>
+              <textarea rows="2" oninput="updateField(${p.id}, 'description', this.value)" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white">${p.description || ""}</textarea>
+            </div>
+
+            <div>
+              <label class="block text-slate-400 mb-1">القسم</label>
+              <select onchange="updateField(${p.id}, 'category', this.value)" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white">
+                ${CATEGORIES.map(c => `<option value="${c}" ${p.category === c ? "selected" : ""}>${c}</option>`).join("")}
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-slate-400 mb-1">السعر (ج.م)</label>
+              <input type="number" value="${p.price || 0}" oninput="updateField(${p.id}, 'price', this.value)" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white" />
+            </div>
+
+            <div>
+              <label class="block text-slate-400 mb-1">البادج (مثلاً: جديد، عرض التوفير)</label>
+              <input value="${(p.badge || "").replace(/"/g, """)}" oninput="updateField(${p.id}, 'badge', this.value)" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white" />
+            </div>
+
+            <div>
+              <label class="block text-slate-400 mb-1">مسار/رابط الصورة (مثلاً: ./images/suit1.jpg)</label>
+              <input value="${(p.image || "").replace(/"/g, """)}" oninput="updateField(${p.id}, 'image', this.value)" onblur="render()" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white" dir="ltr" />
+            </div>
+
+            <div>
+              <label class="block text-slate-400 mb-1">المقاسات (افصل بفاصلة ,)</label>
+              <input value="${(p.options || []).join(", ")}" oninput="updateField(${p.id}, 'options', this.value)" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white" />
+            </div>
+
+            <div>
+              <label class="block text-slate-400 mb-1">الألوان (افصل بفاصلة ,)</label>
+              <input value="${(p.colors || []).join(", ")}" oninput="updateField(${p.id}, 'colors', this.value)" class="w-full bg-obsidian-800 border border-white/15 rounded-xl px-3 py-2 text-white" />
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // قفل الرقم السري 192051
+    (function () {
+      const ADMIN_PIN = "192051";
+      const SESSION_KEY = "kazzar_admin_unlocked_v1";
+
+      function unlockUI() {
+        const screen = document.getElementById("adminLockScreen");
+        if (screen) screen.style.display = "none";
+      }
+
+      window.verifyAdminPin = function () {
+        const input = document.getElementById("adminPinInput");
+        const err = document.getElementById("adminPinError");
+        const pin = (input ? input.value : "").trim();
+
+        if (pin === ADMIN_PIN) {
+          try { sessionStorage.setItem(SESSION_KEY, "1"); } catch (_) {}
+          if (err) err.classList.add("hidden");
+          unlockUI();
+        } else if (err) {
+          err.classList.remove("hidden");
+        }
+      };
+
+      window.lockAdmin = function () {
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (_) {}
+        const screen = document.getElementById("adminLockScreen");
+        const input = document.getElementById("adminPinInput");
+        if (input) input.value = "";
+        if (screen) screen.style.display = "flex";
+      };
+
+      try {
+        if (sessionStorage.getItem(SESSION_KEY) === "1") unlockUI();
+      } catch (_) {}
+    })();
+
+    init();
+  </script>
+</body>
+</html>
