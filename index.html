@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- PWA Meta Tags for Mobile App Experience -->
+    <meta name="theme-color" content="#111111">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Shady Kazzar">
+
+    <!--
+      PWA Icons & Manifest Reference:
+      ارفع ملف WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg بجانب index.html أو احفظه باسم logo.jpg واستبدل المسار برابط مباشر مستضاف.
+      <link rel="apple-touch-icon" href="WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg">
+      <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg">
+      <link rel="manifest" href="manifest.json"> (داخل manifest.json اجعل icons[].src يشير إلى "WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg" أو "logo.jpg")
+    -->
+    <link rel="apple-touch-icon" href="WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg">
+    <link rel="icon" type="image/jpeg" href="WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg">
+    
+    <title>شادي كازار | Shady Kazzar - Formal Wear & Tailoring</title>
+
+    <!-- Google Fonts: Cairo for sleek modern Arabic typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#0a0a0a',
+                            900: '#111111',
+                            800: '#1a1a1a',
+                            700: '#262626',
+                        },
+                        gold: {
+                            300: '#f5e19c',
+                            400: '#f1d37d',
+                            500: '#d4af37',
+                            600: '#b8941f',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome for crisp UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f4f5;
+            color: #111111;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: 80px; /* Space for mobile bottom nav */
+        }
+
+        /* Hide scrollbars for horizontal category tabs */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Subtle gold gradient text */
+        .gold-text {
+            background: linear-gradient(135deg, #f5e19c 0%, #f1d37d 35%, #d4af37 70%, #b8941f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Smooth drawer animation */
+        .drawer-transition {
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Custom subtle pulse for WhatsApp button */
+        @keyframes softPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+        .wa-pulse {
+            animation: softPulse 2.8s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="sticky top-0 z-40 bg-obsidian-900/95 backdrop-blur-md text-white shadow-xl border-b border-gold-500/25">
+        <div class="max-w-7xl mx-auto px-4 py-2.5 flex items-center justify-between gap-3">
+            <!-- Brand Identity with Header Logo Image -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="scrollToSection('top')">
+                <!--
+                  لوجو الهيدر: استخدم WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg أو احفظه باسم logo.jpg بجانب index.html.
+                -->
+                <img
+                    src="WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg"
+                    alt="Shady Kazzar"
+                    onerror="this.onerror=null;this.src='logo.jpg';"
+                    class="w-11 h-11 rounded-xl object-cover border border-gold-500/40 shadow-md shrink-0 bg-obsidian-950"
+                >
+                <div class="leading-tight">
+                    <h1 class="text-base sm:text-lg font-extrabold tracking-wide text-white flex items-center gap-2">
+                        <span class="gold-text">شادي كازار</span>
+                        <span class="text-xs font-semibold text-slate-300 hidden sm:inline">| Shady Kazzar</span>
+                    </h1>
+                    <p class="text-[10px] sm:text-[11px] text-gold-400/90 font-semibold tracking-wider uppercase">Formal Wear & Tailoring</p>
+                </div>
+            </div>
+
+            <!-- Action Icons & Phone -->
+            <div class="flex items-center gap-2">
+                <a href="https://wa.me/201096373795" target="_blank" class="hidden md:flex items-center gap-1.5 text-xs font-bold text-gold-300 bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/30 px-3 py-2 rounded-xl transition">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-sm"></i>
+                    <span dir="ltr">01096373795</span>
+                </a>
+                <button onclick="toggleSearch()" aria-label="بحث" class="w-10 h-10 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/20 flex items-center justify-center text-gold-300 transition active:scale-95">
+                    <i class="fa-solid fa-magnifying-glass text-sm"></i>
+                </button>
+                <button onclick="openCart()" aria-label="السلة" class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-gold-400 to-gold-600 hover:brightness-110 flex items-center justify-center text-obsidian-950 shadow-md transition active:scale-95">
+                    <i class="fa-solid fa-bag-shopping text-base"></i>
+                    <span id="headerCartBadge" class="absolute -top-1.5 -right-1.5 bg-red-600 text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center border-2 border-obsidian-900 hidden">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expandable Search Bar -->
+        <div id="searchBar" class="hidden border-t border-gold-500/20 bg-obsidian-950 px-4 py-3">
+            <div class="max-w-7xl mx-auto relative">
+                <input 
+                    type="text" 
+                    id="searchInput" 
+                    oninput="handleSearch(this.value)"
+                    placeholder="ابحث عن بدلة، بليزر، قميص، سديري، مشد، ساعة، برفان..." 
+                    class="w-full bg-obsidian-800 text-white placeholder-slate-400 rounded-xl py-2.5 pr-10 pl-4 text-sm border border-gold-500/30 focus:outline-none focus:border-gold-400 transition"
+                >
+                <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-gold-400 text-sm"></i>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== HERO BANNER ==================== -->
+    <section id="top" class="relative bg-gradient-to-bl from-obsidian-950 via-obsidian-900 to-obsidian-800 text-white overflow-hidden border-b border-gold-500/20">
+        <!-- Decorative Gold Accents -->
+        <div class="absolute -left-20 -top-20 w-80 h-80 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute right-10 bottom-0 w-60 h-60 bg-gold-400/5 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 py-8 sm:py-12 relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="text-center md:text-right max-w-2xl">
+                <span class="inline-flex items-center gap-1.5 bg-gold-500/15 text-gold-300 border border-gold-500/30 rounded-full px-3.5 py-1 text-xs font-semibold mb-3">
+                    <i class="fa-solid fa-crown text-[11px]"></i>
+                    تشكيلة المصنع المباشرة | جملة وقطاعي
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold leading-snug mb-3">
+                    أناقة كلاسيك <span class="gold-text">متكاملة</span> وتقفيلة كاملة بأسعار المصنع
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mb-5 leading-relaxed">
+                    كل ما يخص الكلاسيك الرجالي والأطفالي في مكان واحد: بدل، بليزرات، بناطيل، سديري، قمصان بكل الخامات، أحذية، شرابات، ساعات، برفانات، وكافة الإكسسوارات.
+                </p>
+                <div class="flex flex-wrap items-center justify-center md:justify-start gap-3">
+                    <button onclick="filterCategory('عروض وباكيجات كاملة'); scrollToSection('productsSection')" class="bg-gradient-to-l from-gold-300 via-gold-400 to-gold-600 text-obsidian-950 font-extrabold px-6 py-3 rounded-xl shadow-lg shadow-gold-500/20 hover:brightness-110 transition active:scale-95 flex items-center gap-2 text-sm">
+                        <span>تصفح العروض والباكيجات</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <a id="heroWaBtn" href="#" target="_blank" class="bg-obsidian-800 hover:bg-obsidian-700 text-gold-300 border border-gold-500/35 font-semibold px-5 py-3 rounded-xl transition active:scale-95 flex items-center gap-2 text-sm">
+                        <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
+                        <span>استشارة مقاسات (<span dir="ltr">01096373795</span>)</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Full Brand Logo Showcase -->
+            <div class="flex flex-col items-center justify-center bg-obsidian-950/90 backdrop-blur-sm border border-gold-500/35 rounded-3xl p-5 w-64 sm:w-72 shrink-0 text-center shadow-2xl shadow-black/50">
+                <!--
+                  لوجو البانر الرئيسي: استخدم WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg أو احفظه باسم logo.jpg بجانب index.html.
+                -->
+                <img
+                    src="WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg"
+                    alt="Shady Kazzar"
+                    onerror="this.onerror=null;this.src='logo.jpg';"
+                    class="w-48 h-48 object-contain rounded-2xl mb-3 border border-gold-500/20 bg-obsidian-900"
+                >
+                <div class="w-full border-t border-gold-500/20 pt-2.5 flex items-center justify-center gap-1.5 text-xs text-gold-300 font-bold">
+                    <i class="fa-brands fa-whatsapp text-green-400"></i>
+                    <span dir="ltr">01096373795</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== VALUE PROPS STRIP ==================== -->
+    <div class="bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 py-3 grid grid-cols-2 md:grid-cols-4 gap-3 text-center text-xs font-bold text-obsidian-900">
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-tags text-gold-600"></i>
+                <span>أسعار المصنع والجملة</span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrows-rotate text-gold-600"></i>
+                <span>استبدال مقاسات بسهولة</span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-box-open text-gold-600"></i>
+                <span>معاينة قبل الاستلام</span>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <i class="fa-solid fa-truck-fast text-gold-600"></i>
+                <span>شحن لجميع المحافظات</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN STORE CONTENT ==================== -->
+    <main id="productsSection" class="max-w-7xl mx-auto px-4 py-6">
+        
+        <!-- Category Filter Tabs -->
+        <div id="categoriesBar" class="mb-6">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold text-obsidian-900">الأقسام والموديلات</h3>
+                <span id="productCountLabel" class="text-xs font-semibold text-slate-500">0 منتجات</span>
+            </div>
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2" id="categoryTabs">
+                <!-- Populated dynamically by JS -->
+            </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            <!-- Populated dynamically by JS -->
+        </div>
+
+        <!-- Empty State for Search -->
+        <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
+            <div class="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                <i class="fa-solid fa-magnifying-glass text-2xl"></i>
+            </div>
+            <h4 class="text-base font-bold text-obsidian-900 mb-1">مفيش نتائج مطابقة لبحثك</h4>
+            <p class="text-xs text-slate-500 mb-4">جرب البحث بكلمة تانية أو تصفح كل الأقسام</p>
+            <button onclick="resetFilters()" class="bg-obsidian-900 text-gold-400 text-xs font-bold px-5 py-2.5 rounded-xl">عرض جميع المنتجات</button>
+        </div>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-obsidian-950 text-white border-t border-gold-500/25 mt-10">
+        <div class="max-w-7xl mx-auto px-4 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+            <div class="flex flex-col sm:flex-row items-center gap-3">
+                <!--
+                  لوجو الفوتر: استخدم WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg أو احفظه باسم logo.jpg بجانب index.html.
+                -->
+                <img
+                    src="WhatsApp Image 2026-12-30 at 11.57.05 AM_2.jpeg"
+                    alt="Shady Kazzar"
+                    onerror="this.onerror=null;this.src='logo.jpg';"
+                    class="w-14 h-14 rounded-xl object-cover border border-gold-500/35 bg-obsidian-900 shrink-0"
+                >
+                <div>
+                    <h4 class="text-lg font-extrabold gold-text">شادي كازار | SHADY KAZZAR</h4>
+                    <p class="text-xs text-slate-400 tracking-wider uppercase mt-0.5">Formal Wear & Tailoring — تجارة جملة وقطاعي</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+                <a href="https://wa.me/201096373795" target="_blank" class="bg-obsidian-800 hover:bg-obsidian-700 border border-gold-500/30 text-gold-300 text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-green-400 text-base"></i>
+                    <span dir="ltr">01096373795</span>
+                </a>
+                <a href="tel:01096373795" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 text-xs font-bold px-4 py-2.5 rounded-xl flex items-center gap-2 transition">
+                    <i class="fa-solid fa-phone"></i>
+                    <span>اتصل بنا</span>
+                </a>
+            </div>
+        </div>
+        <div class="border-t border-white/10 text-center py-3 text-[11px] text-slate-400">
+            © 2026 جميع الحقوق محفوظة لـ Shady Kazzar Formal Wear & Tailoring
+        </div>
+    </footer>
+
+    <!-- ==================== SHOPPING CART DRAWER ==================== -->
+    <div id="cartOverlay" onclick="closeCart()" class="fixed inset-0 bg-obsidian-950/70 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 left-0 h-full w-full sm:w-[420px] bg-white z-50 shadow-2xl transform -translate-x-full drawer-transition flex flex-col">
+        <!-- Drawer Header -->
+        <div class="bg-obsidian-900 text-white px-5 py-4 flex items-center justify-between border-b border-gold-500/30">
+            <div class="flex items-center gap-2.5">
+                <i class="fa-solid fa-bag-shopping text-gold-400 text-lg"></i>
+                <div>
+                    <h3 class="font-bold text-base leading-none">سلة المشتريات</h3>
+                    <span id="drawerItemCount" class="text-[11px] text-slate-300">0 قطعة</span>
+                </div>
+            </div>
+            <button onclick="closeCart()" aria-label="إغلاق السلة" class="w-9 h-9 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Scrollable Area -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Checkout Form & Summary Footer -->
+        <div id="cartFooter" class="bg-white border-t border-slate-200 p-4 space-y-3 shadow-[0_-4px_20px_rgba(0,0,0,0.06)]">
+            <!-- Totals -->
+            <div class="flex items-center justify-between pb-2 border-b border-slate-100">
+                <span class="text-sm font-semibold text-slate-600">الإجمالي (قبل الشحن):</span>
+                <span id="cartTotalPrice" class="text-xl font-extrabold text-obsidian-900">0 ج.م</span>
+            </div>
+
+            <!-- Quick Checkout Form -->
+            <div class="space-y-2">
+                <input type="text" id="custName" placeholder="الاسم بالكامل *" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-obsidian-900">
+                <input type="tel" id="custPhone" placeholder="رقم الموبايل / الواتساب *" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-obsidian-900">
+                <input type="text" id="custAddress" placeholder="المحافظة والعنوان بالتفصيل *" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-obsidian-900">
+                <input type="text" id="custNotes" placeholder="ملاحظات إضافية (اختياري: ميعاد استلام، طول/وزن)" class="w-full text-xs bg-slate-50 border border-slate-300 rounded-xl px-3.5 py-2 focus:outline-none focus:border-obsidian-900">
+            </div>
+
+            <!-- Validation Error Message Box (No alert()) -->
+            <div id="checkoutError" class="hidden bg-red-50 border border-red-200 text-red-700 text-xs font-semibold rounded-xl px-3 py-2 flex items-center gap-2">
+                <i class="fa-solid fa-circle-exclamation"></i>
+                <span id="checkoutErrorText">يرجى إكمال البيانات المطلوبة</span>
+            </div>
+
+            <!-- Primary WhatsApp Checkout Button -->
+            <button onclick="checkoutViaWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-3.5 rounded-xl shadow-lg shadow-green-600/20 flex items-center justify-center gap-2 text-sm transition active:scale-[0.98]">
+                <i class="fa-brands fa-whatsapp text-xl"></i>
+                <span>إتمام الطلب عبر واتساب (01096373795)</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 bg-obsidian-900 text-white border border-gold-500/40 px-4 py-2.5 rounded-full shadow-2xl text-xs font-bold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-gold-400"></i>
+        <span id="toastMessage">تمت الإضافة للسلة بنجاح</span>
+    </div>
+
+    <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+    <a id="floatingWaBtn" href="#" target="_blank" aria-label="تواصل معنا واتساب" class="wa-pulse fixed bottom-20 md:bottom-6 left-4 z-30 p-3.5 bg-green-600 hover:bg-green-700 text-white rounded-full shadow-xl flex items-center justify-center border-2 border-white">
+        <i class="fa-brands fa-whatsapp text-2xl"></i>
+    </a>
+
+    <!-- ==================== BOTTOM MOBILE NAVIGATION BAR ==================== -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_15px_rgba(0,0,0,0.05)] md:hidden">
+        <div class="grid grid-cols-4 h-16">
+            <button onclick="scrollToSection('top'); setActiveNav(this)" class="nav-btn flex flex-col items-center justify-center gap-1 text-obsidian-900 font-bold">
+                <i class="fa-solid fa-house text-base"></i>
+                <span class="text-[10px]">الرئيسية</span>
+            </button>
+            <button onclick="scrollToSection('categoriesBar'); setActiveNav(this)" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-semibold">
+                <i class="fa-solid fa-layer-group text-base"></i>
+                <span class="text-[10px]">الأقسام</span>
+            </button>
+            <button onclick="filterCategory('عروض وباكيجات كاملة'); scrollToSection('productsSection'); setActiveNav(this)" class="nav-btn flex flex-col items-center justify-center gap-1 text-slate-500 font-semibold">
+                <i class="fa-solid fa-percent text-base"></i>
+                <span class="text-[10px]">العروض</span>
+            </button>
+            <button onclick="openCart()" class="relative flex flex-col items-center justify-center gap-1 text-slate-500 font-semibold">
+                <div class="relative">
+                    <i class="fa-solid fa-bag-shopping text-base"></i>
+                    <span id="bottomCartBadge" class="absolute -top-2 -right-2.5 bg-red-600 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                </div>
+                <span class="text-[10px]">السلة</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        // ============================================================
+        // 1. CONFIGURATION: Official Shady Kazzar WhatsApp Number
+        // ============================================================
+        const STORE_WHATSAPP_NUMBER = "201096373795"; 
+        const STORE_NAME = "شادي كازار (Shady Kazzar)";
+
+        // ============================================================
+        // 2. FULL CLASSIC ECOSYSTEM CATALOG (All Fabrics & Categories)
+        // ============================================================
+        const CATEGORIES = [
+            "الكل",
+            "عروض وباكيجات كاملة",
+            "بدل وبليزرات",
+            "بناطيل وسديري",
+            "قمصان كلاسيك",
+            "إكسسوارات الكلاسيك",
+            "أحذية كلاسيك وشرابات",
+            "ساعات وبرفانات",
+            "الأطفالي والأب وابنه"
+        ];
+
+        const PRODUCTS = [
+            {
+                id: 1,
+                title: "باكيج تقفيلة العريس الكاملة (بدلة + قميص + سديري + ببيون/كرافتة + مشد + سلسلة وشعار بدلة)",
+                category: "عروض وباكيجات كاملة",
+                price: 3450,
+                badge: "الأكثر طلباً",
+                icon: "fa-crown",
+                gradient: "from-obsidian-950 to-obsidian-800",
+                options: ["46", "48", "50", "52", "54", "56"],
+                colors: ["كحلي", "أسود", "رمادي فحمي", "بيج"]
+            },
+            {
+                id: 2,
+                title: "عرض الشغل الأنيق (قميص كلاسيك بأي خامة + مشد قميص أو كرافتة ومنديل جيب)",
+                category: "عروض وباكيجات كاملة",
+                price: 650,
+                badge: "عرض التوفير",
+                icon: "fa-shirt",
+                gradient: "from-obsidian-900 to-neutral-800",
+                options: ["S", "M", "L", "XL", "XXL"],
+                colors: ["أبيض", "أسود", "بيبي بلو", "كحلي"]
+            },
+            {
+                id: 3,
+                title: "بوكس الـ 3 قمصان كلاسيك (تشكيلة خامات وألوان أساسية)",
+                category: "عروض وباكيجات كاملة",
+                price: 1290,
+                badge: "الأوفر للموظفين",
+                icon: "fa-boxes-stacked",
+                gradient: "from-neutral-900 to-obsidian-800",
+                options: ["38", "39", "40", "41", "42", "43", "44"],
+                colors: ["أبيض + أسود + بيبي بلو"]
+            },
+            {
+                id: 4,
+                title: "بدلة كلاسيك رجالي سليم فيت (قصّة تركي فاخرة)",
+                category: "بدل وبليزرات",
+                price: 2800,
+                badge: "تقفيل مصنع",
+                icon: "fa-user-tie",
+                gradient: "from-obsidian-950 to-neutral-800",
+                options: ["46", "48", "50", "52", "54", "56"],
+                colors: ["أسود", "كحلي", "رمادي", "أخضر غامق"]
+            },
+            {
+                id: 5,
+                title: "بليزر كلاسيك/سمارت كاجوال بكل الخامات والموديلات",
+                category: "بدل وبليزرات",
+                price: 1650,
+                badge: "جديد",
+                icon: "fa-vest",
+                gradient: "from-neutral-900 to-obsidian-950",
+                options: ["48", "50", "52", "54", "56"],
+                colors: ["كحلي داكن", "أسود", "جملي / بيج"]
+            },
+            {
+                id: 6,
+                title: "بنطلون كلاسيك قماش (قصّة مريحة وشيك للبدل والشغل)",
+                category: "بناطيل وسديري",
+                price: 580,
+                badge: "أساسي",
+                icon: "fa-scissors",
+                gradient: "from-obsidian-800 to-neutral-900",
+                options: ["30", "32", "34", "36", "38", "40"],
+                colors: ["أسود", "كحلي", "رمادي", "بيج"]
+            },
+            {
+                id: 7,
+                title: "سديري كلاسيك رجالي مفصّل (لتكملة شياكة البدلة أو البليزر)",
+                category: "بناطيل وسديري",
+                price: 490,
+                badge: "موضة 2026",
+                icon: "fa-vest-patches",
+                gradient: "from-obsidian-900 to-obsidian-700",
+                options: ["46", "48", "50", "52", "54"],
+                colors: ["أسود", "كحلي", "رمادي", "نبيتي"]
+            },
+            {
+                id: 8,
+                title: "قميص كلاسيك رجالي (متاح جميع الخامات والمقاسات)",
+                category: "قمصان كلاسيك",
+                price: 450,
+                badge: "كل الخامات",
+                icon: "fa-shirt",
+                gradient: "from-neutral-800 to-obsidian-900",
+                options: ["38", "39", "40", "41", "42", "43", "44"],
+                colors: ["أبيض", "أسود", "بيبي بلو", "رصاصي", "بيج"]
+            },
+            {
+                id: 9,
+                title: "مشد قميص احترافي (يثبّت القميص طول اليوم بدون كشكشة)",
+                category: "إكسسوارات الكلاسيك",
+                price: 120,
+                badge: "حل عملي",
+                icon: "fa-grip-lines-vertical",
+                gradient: "from-obsidian-900 to-neutral-800",
+                options: ["One Size (مقاس موحد)"],
+                colors: ["أسود"]
+            },
+            {
+                id: 10,
+                title: "حمالة بنطلون كلاسيك + كرافتة أو ببيون ووشاح متناسق",
+                category: "إكسسوارات الكلاسيك",
+                price: 220,
+                badge: "طقم شياكة",
+                icon: "fa-ribbon",
+                gradient: "from-neutral-900 to-obsidian-800",
+                options: ["One Size (مقاس موحد)"],
+                colors: ["أسود", "كحلي", "نبيتي", "ذهبي"]
+            },
+            {
+                id: 11,
+                title: "حزام جلد طبيعي كلاسيك + سلسلة بدلة + شعار ووردة بدلة",
+                category: "إكسسوارات الكلاسيك",
+                price: 290,
+                badge: "تفاصيل الفخامة",
+                icon: "fa-award",
+                gradient: "from-obsidian-950 to-neutral-800",
+                options: ["One Size (قابل للضبط)"],
+                colors: ["أسود مع ذهبي", "هافان مع فضي"]
+            },
+            {
+                id: 12,
+                title: "حذاء كلاسيك رجالي جلد فاخر + 3 شرابات كلاسيك قطن",
+                category: "أحذية كلاسيك وشرابات",
+                price: 950,
+                badge: "راحة وأناقة",
+                icon: "fa-shoe-prints",
+                gradient: "from-obsidian-900 to-obsidian-700",
+                options: ["40", "41", "42", "43", "44", "45"],
+                colors: ["أسود", "بني / هافان"]
+            },
+            {
+                id: 13,
+                title: "بوكس هدية كلاسيك (ساعة رجالي فاخرة + برفان ثبات عالي)",
+                category: "ساعات وبرفانات",
+                price: 550,
+                badge: "بوكس هدية",
+                icon: "fa-clock",
+                gradient: "from-obsidian-950 to-neutral-800",
+                options: ["One Size (مقاس موحد)"],
+                colors: ["أسود مع ذهبي", "فضي مع كحلي"]
+            },
+            {
+                id: 14,
+                title: "بدلة أطفالي كلاسيك كاملة (نفس تصميم الرجالي - الأب وابنه)",
+                category: "الأطفالي والأب وابنه",
+                price: 1150,
+                badge: "الأب وابنه",
+                icon: "fa-child",
+                gradient: "from-obsidian-800 to-neutral-800",
+                options: ["4 سنوات", "6 سنوات", "8 سنوات", "10 سنوات", "12 سنة"],
+                colors: ["كحلي", "أسود", "بيج"]
+            }
+        ];
+
+        // ============================================================
+        // 3. STATE MANAGEMENT
+        // ============================================================
+        let currentCategory = "الكل";
+        let searchQuery = "";
+        let cart = [];
+
+        try {
+            const savedCart = localStorage.getItem('shady_kazzar_cart');
+            if (savedCart) cart = JSON.parse(savedCart);
+        } catch (e) {
+            console.warn("LocalStorage not available", e);
+        }
+
+        // ============================================================
+        // 4. INITIALIZATION
+        // ============================================================
+        window.onload = function() {
+            const directMsg = encodeURIComponent(`أهلاً ${STORE_NAME}، محتاج استفسار عن المقاسات والعروض المتاحة.`);
+            const waUrl = `https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${directMsg}`;
+            document.getElementById('floatingWaBtn').href = waUrl;
+            document.getElementById('heroWaBtn').href = waUrl;
+
+            renderCategoryTabs();
+            renderProducts();
+            updateCartUI();
+        };
+
+        // ============================================================
+        // 5. RENDERING FUNCTIONS
+        // ============================================================
+        function renderCategoryTabs() {
+            const container = document.getElementById('categoryTabs');
+            container.innerHTML = CATEGORIES.map(cat => {
+                const isActive = cat === currentCategory;
+                return `
+                    <button 
+                        onclick="filterCategory('${cat}')"
+                        class="whitespace-nowrap px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition active:scale-95 ${
+                            isActive 
+                            ? 'bg-obsidian-900 text-gold-400 shadow-md border border-gold-500/40' 
+                            : 'bg-white text-slate-600 border border-slate-200 hover:border-gold-500/50 hover:text-obsidian-900'
+                        }">
+                        ${cat}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+            const countLabel = document.getElementById('productCountLabel');
+
+            const filtered = PRODUCTS.filter(p => {
+                const matchesCat = currentCategory === "الكل" || p.category === currentCategory;
+                const matchesSearch = p.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                                      p.category.toLowerCase().includes(searchQuery.toLowerCase());
+                return matchesCat && matchesSearch;
+            });
+
+            countLabel.textContent = `${filtered.length} ${filtered.length === 1 ? 'منتج' : 'منتجات'}`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(p => `
+                <article class="bg-white rounded-2xl border border-slate-200/80 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col">
+                    <div class="relative h-40 bg-gradient-to-br ${p.gradient} flex items-center justify-center p-4">
+                        <span class="absolute top-3 right-3 bg-gold-500/90 text-obsidian-950 text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">
+                            ${p.badge}
+                        </span>
+                        <span class="absolute bottom-3 left-3 bg-white/10 backdrop-blur-sm text-white text-[10px] font-semibold px-2 py-0.5 rounded-md border border-white/15">
+                            ${p.category}
+                        </span>
+                        <div class="w-16 h-16 rounded-2xl bg-white/10 border border-gold-400/30 flex items-center justify-center">
+                            <i class="fa-solid ${p.icon} text-gold-400 text-3xl"></i>
+                        </div>
+                    </div>
+
+                    <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <h4 class="font-bold text-obsidian-900 text-sm leading-snug mb-1.5 line-clamp-2">${p.title}</h4>
+                            <p class="text-lg font-extrabold text-obsidian-950 flex items-baseline gap-1">
+                                ${p.price.toLocaleString('ar-EG')}
+                                <span class="text-xs font-bold text-gold-600">ج.م</span>
+                            </p>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">المقاس</label>
+                                <select id="size-${p.id}" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 font-semibold text-obsidian-900 focus:outline-none focus:border-gold-500">
+                                    ${p.options.map(opt => `<option value="${opt}">${opt}</option>`).join('')}
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold text-slate-500 mb-1">اللون</label>
+                                <select id="color-${p.id}" class="w-full text-xs bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 font-semibold text-obsidian-900 focus:outline-none focus:border-gold-500">
+                                    ${p.colors.map(col => `<option value="${col}">${col}</option>`).join('')}
+                                </select>
+                            </div>
+                        </div>
+
+                        <button onclick="addToCart(${p.id})" class="w-full bg-obsidian-900 hover:bg-obsidian-800 text-gold-300 border border-gold-500/20 font-bold py-2.5 rounded-xl text-xs flex items-center justify-center gap-2 transition active:scale-[0.98] shadow-sm">
+                            <i class="fa-solid fa-cart-plus text-gold-400"></i>
+                            <span>أضف للسلة</span>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ============================================================
+        // 6. FILTER & SEARCH ACTIONS
+        // ============================================================
+        function filterCategory(cat) {
+            currentCategory = cat;
+            renderCategoryTabs();
+            renderProducts();
+        }
+
+        function toggleSearch() {
+            const bar = document.getElementById('searchBar');
+            bar.classList.toggle('hidden');
+            if (!bar.classList.contains('hidden')) {
+                document.getElementById('searchInput').focus();
+            }
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = "الكل";
+            searchQuery = "";
+            document.getElementById('searchInput').value = "";
+            renderCategoryTabs();
+            renderProducts();
+        }
+
+        // ============================================================
+        // 7. CART MANAGEMENT
+        // ============================================================
+        function saveCart() {
+            try {
+                localStorage.setItem('shady_kazzar_cart', JSON.stringify(cart));
+            } catch (e) {}
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            if (!product) return;
+
+            const size = document.getElementById(`size-${productId}`).value;
+            const color = document.getElementById(`color-${productId}`).value;
+            const cartKey = `${productId}_${size}_${color}`;
+
+            const existing = cart.find(item => item.key === cartKey);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({
+                    key: cartKey,
+                    id: product.id,
+                    title: product.title,
+                    price: product.price,
+                    size,
+                    color,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            showToast(`تمت إضافة "${product.title.split('(')[0].trim()}" للسلة`);
+        }
+
+        function updateQty(cartKey, delta) {
+            const idx = cart.findIndex(item => item.key === cartKey);
+            if (idx === -1) return;
+
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeItem(cartKey) {
+            cart = cart.filter(item => item.key !== cartKey);
+            saveCart();
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            const headerBadge = document.getElementById('headerCartBadge');
+            const bottomBadge = document.getElementById('bottomCartBadge');
+            [headerBadge, bottomBadge].forEach(b => {
+                if (totalQty > 0) {
+                    b.textContent = totalQty;
+                    b.classList.remove('hidden');
+                } else {
+                    b.classList.add('hidden');
+                }
+            });
+
+            document.getElementById('drawerItemCount').textContent = `${totalQty} ${totalQty === 1 ? 'قطعة' : 'قطع'}`;
+            document.getElementById('cartTotalPrice').textContent = `${totalPrice.toLocaleString('ar-EG')} ج.م`;
+
+            const container = document.getElementById('cartItemsContainer');
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12">
+                        <div class="w-16 h-16 rounded-full bg-slate-200/70 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                            <i class="fa-solid fa-bag-shopping text-2xl"></i>
+                        </div>
+                        <p class="font-bold text-obsidian-900 text-sm mb-1">السلة فارغة حالياً</p>
+                        <p class="text-xs text-slate-500">اختر القمصان أو الإكسسوارات وأضفها للسلة</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex flex-col gap-2">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <h5 class="text-xs font-bold text-obsidian-900 leading-snug">${item.title}</h5>
+                            <p class="text-[11px] text-slate-500 mt-0.5">المقاس: <span class="font-semibold text-obsidian-800">${item.size}</span> | اللون: <span class="font-semibold text-obsidian-800">${item.color}</span></p>
+                        </div>
+                        <button onclick="removeItem('${item.key}')" aria-label="حذف" class="text-slate-400 hover:text-red-600 p-1 transition">
+                            <i class="fa-solid fa-trash-can text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <span class="text-sm font-extrabold text-obsidian-900">${(item.price * item.qty).toLocaleString('ar-EG')} ج.م</span>
+                        <div class="flex items-center gap-2 bg-slate-100 rounded-lg p-1">
+                            <button onclick="updateQty('${item.key}', -1)" class="w-6 h-6 rounded-md bg-white shadow-sm flex items-center justify-center text-obsidian-900 font-bold text-xs active:scale-90">-</button>
+                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty('${item.key}', 1)" class="w-6 h-6 rounded-md bg-white shadow-sm flex items-center justify-center text-obsidian-900 font-bold text-xs active:scale-90">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ============================================================
+        // 8. DRAWER & CHECKOUT VIA WHATSAPP
+        // ============================================================
+        function openCart() {
+            document.getElementById('cartOverlay').classList.remove('hidden');
+            document.getElementById('cartDrawer').classList.remove('-translate-x-full');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCart() {
+            document.getElementById('cartOverlay').classList.add('hidden');
+            document.getElementById('cartDrawer').classList.add('-translate-x-full');
+            document.body.style.overflow = '';
+            document.getElementById('checkoutError').classList.add('hidden');
+        }
+
+        function checkoutViaWhatsApp() {
+            const errorBox = document.getElementById('checkoutError');
+            const errorText = document.getElementById('checkoutErrorText');
+
+            if (cart.length === 0) {
+                errorText.textContent = "السلة فارغة! أضف منتج واحد على الأقل لإتمام الطلب.";
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const address = document.getElementById('custAddress').value.trim();
+            const notes = document.getElementById('custNotes').value.trim();
+
+            if (!name || !phone || !address) {
+                errorText.textContent = "يرجى إدخال الاسم ورقم الموبايل والعنوان بالتفصيل.";
+                errorBox.classList.remove('hidden');
+                return;
+            }
+
+            errorBox.classList.add('hidden');
+
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let message = `👑 *طلب جديد من متجر ${STORE_NAME}*\n`;
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `📦 *المنتجات المطلوبة:*\n`;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. ${item.title}\n`;
+                message += `   • المقاس: ${item.size} | اللون: ${item.color}\n`;
+                message += `   • الكمية: ${item.qty} | السعر: ${(item.price * item.qty)} ج.م\n`;
+            });
+
+            message += `━━━━━━━━━━━━━━━━━━━━\n`;
+            message += `💰 *الإجمالي (قبل الشحن): ${totalPrice} ج.م*\n\n`;
+            message += `👤 *بيانات العميل:*\n`;
+            message += `• الاسم: ${name}\n`;
+            message += `• الموبايل: ${phone}\n`;
+            message += `• العنوان: ${address}\n`;
+            if (notes) message += `• ملاحظات: ${notes}\n`;
+
+            const encoded = encodeURIComponent(message);
+            window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${encoded}`, '_blank');
+        }
+
+        // ============================================================
+        // 9. UI HELPERS
+        // ============================================================
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('opacity-0', '-translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', '-translate-y-2');
+            }, 2200);
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function setActiveNav(btn) {
+            document.querySelectorAll('.nav-btn').forEach(b => {
+                b.classList.remove('text-obsidian-900', 'font-bold');
+                b.classList.add('text-slate-500', 'font-semibold');
+            });
+            btn.classList.remove('text-slate-500', 'font-semibold');
+            btn.classList.add('text-obsidian-900', 'font-bold');
+        }
+    </script>
+</body>
+</html>
